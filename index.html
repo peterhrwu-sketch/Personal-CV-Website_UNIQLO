@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吳浩融 Peter Wu | 新興科技資訊顧問 & 品牌行銷顧問</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Chart.js for Data Visualization -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #0891b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Optimized Hover Effect to prevent jitter */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, box-shadow;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 1000px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 2001;
+        }
+        .close-modal:hover {
+            color: #bbb;
+        }
+        
+        /* Project Detail View Styles */
+        #project-detail-view {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1500;
+            overflow-y: auto;
+            padding-bottom: 50px;
+        }
+        .detail-hero {
+            /* Using the team photo as background */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('S__17907723.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Main Content Container -->
+    <div id="main-content">
+        <!-- Navigation -->
+        <nav class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="font-bold text-xl text-slate-900">Peter Wu<span class="text-blue-600">.</span></span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#about" class="text-slate-600 hover:text-blue-600 transition">關於我</a>
+                        <a href="#impact" class="text-slate-600 hover:text-blue-600 transition">數據實績</a>
+                        <a href="#experience" class="text-slate-600 hover:text-blue-600 transition">經歷</a>
+                        <a href="#portfolio" class="text-slate-600 hover:text-blue-600 transition">精選成就</a>
+                        <a href="#contact" class="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition text-sm font-medium">與我聯繫</a>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-slate-600 hover:text-blue-600 focus:outline-none">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <a href="#about" class="block py-2 px-4 text-sm hover:bg-slate-50">關於我</a>
+                <a href="#impact" class="block py-2 px-4 text-sm hover:bg-slate-50">數據實績</a>
+                <a href="#experience" class="block py-2 px-4 text-sm hover:bg-slate-50">經歷</a>
+                <a href="#portfolio" class="block py-2 px-4 text-sm hover:bg-slate-50">精選成就</a>
+                <a href="#contact" class="block py-2 px-4 text-sm hover:bg-slate-50 text-blue-600 font-medium">與我聯繫</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                
+                <div class="inline-block mb-4 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-medium tracking-wide">
+                    Emerging Technology Consultant / Brand Marketing Consultant
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="gradient-text">吳浩融 (Peter Wu)</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-500">
+                    結合<strong>品牌行銷</strong>策略與<strong>數位工具</strong>應用，擅長運用科技<strong>快速診斷並解決問題</strong>。<br>
+                    致力於將複雜數據轉化為可落地的<strong>營運洞察</strong>，提升決策品質與效率。
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#contact" class="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:text-lg transition shadow-lg shadow-blue-600/30">
+                        與我聯繫
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1k8q9vgprXpEzL91ctO4kEBX6N8IhXhp9?usp=sharing" target="_blank" class="px-8 py-3 border border-slate-300 text-base font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50 md:text-lg transition flex items-center gap-2">
+                        <i class="fas fa-folder-open"></i> 完整作品集
+                    </a>
+                </div>
+
+                <!-- Quick Skills Highlights -->
+                <div class="mt-12 flex flex-wrap justify-center gap-8 text-slate-400">
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition">
+                            <i class="fas fa-bullhorn text-xl text-blue-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600">品牌行銷策略</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center group-hover:bg-purple-100 transition">
+                            <i class="fas fa-map-marked-alt text-xl text-purple-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600">線下活動規劃與執行</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center group-hover:bg-green-100 transition">
+                            <i class="fas fa-laptop-code text-xl text-green-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600">數位工具應用</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center group-hover:bg-orange-100 transition">
+                            <i class="fas fa-tasks text-xl text-orange-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600">專案管理</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group">
+                        <div class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center group-hover:bg-teal-100 transition">
+                            <i class="fas fa-chart-pie text-xl text-teal-600"></i>
+                        </div>
+                        <span class="text-xs font-medium text-slate-600">數據分析</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                    <div class="relative mb-12 lg:mb-0">
+                        <!-- Photo Placeholder -->
+                        <div class="aspect-w-3 aspect-h-4 rounded-2xl overflow-hidden shadow-2xl relative group">
+                            <img src="S__4186236.jpg" alt="Peter Wu" class="object-cover w-full h-full" onerror="this.src='https://via.placeholder.com/400x500?text=Peter+Wu+Photo'">
+                        </div>
+                        <!-- Decor element -->
+                        <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-blue-100 rounded-full -z-10"></div>
+                        <div class="absolute -top-6 -left-6 w-32 h-32 bg-slate-50 rounded-full -z-10"></div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900 mb-6">關於我</h2>
+                        <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                            擁有 3 年以上顧問式銷售與品牌行銷經驗，具備從策略規劃到落地執行的全方位能力。我個性<strong>細心耐心</strong>、<strong>抗壓性強</strong>，在面對高強度工作時仍能保持冷靜與精準。
+                        </p>
+                        <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                            在<strong>安永諮詢</strong>期間，我磨練出敏銳的顧問洞察力，擅長協助客戶建立<strong>資料治理架構與應用</strong>，確保每一項商業決策都建立在數據基礎上，從而大幅提升作業的正確性與效率。這種「數據驅動」的思維模式，讓我能快速適應並優化任何產業的營運流程。
+                        </p>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                            此外，我具備卓越的<strong>溝通與領導能力</strong>，善於察言觀色，能用對方聽得懂的語言進行向上與向下管理。無論是在<strong>智策慧</strong>統籌大型線下活動，或是在 <strong>ATCC</strong> 帶領團隊衝刺，我總是致力於研究如何加速例行作業，在追求效率的同時兼顧品質，帶領團隊達成目標。
+                        </p>
+
+                        <!-- Skill Hashtags -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="tag">#團隊領導</span>
+                            <span class="tag">#營收成長</span>
+                            <span class="tag">#數據驅動決策</span>
+                            <span class="tag">#品牌行銷</span>
+                            <span class="tag">#線下活動</span>
+                            <span class="tag">#客戶關係管理</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="font-bold text-slate-900 mb-2">核心專長</h3>
+                                <ul class="space-y-3 text-slate-600">
+                                    <li><i class="fas fa-users text-blue-500 mr-2"></i>人才培育與團隊管理</li>
+                                    <li><i class="fas fa-bullhorn text-blue-500 mr-2"></i>品牌行銷與線下執行</li>
+                                    <li><i class="fas fa-lightbulb text-blue-500 mr-2"></i>商業企劃與提案 (ATCC)</li>
+                                    <li><i class="fas fa-check-circle text-blue-500 mr-2"></i>數據治理與策略建構</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 mb-2">技術工具</h3>
+                                <ul class="space-y-3 text-slate-600">
+                                    <!-- Unified Icon Color for Tools -->
+                                    <li><i class="fab fa-microsoft text-slate-400 mr-2"></i><strong>Microsoft Office Advanced</strong><br><span class="text-xs text-slate-500 ml-6">(PPT & Word 強項, Excel, Outlook)</span></li>
+                                    <li><i class="fas fa-tools text-slate-400 mr-2"></i>Google Analytics (GA4)</li>
+                                    <li><i class="fas fa-tools text-slate-400 mr-2"></i>Tableau / PowerBI</li>
+                                    <li><i class="fas fa-tools text-slate-400 mr-2"></i>Project Mgmt (Notion)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Impact Section -->
+        <section id="impact" class="py-20 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Quantifiable Impact</span>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-2">數據實績：具體商業成果</h2>
+                    <div class="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Chart 1: Revenue Growth -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-center mb-4">關鍵客戶平均營收增長</h3>
+                        <div class="relative h-64">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-4">透過顧問式銷售與價值延伸，將關鍵客戶平均營收由 240 萬提升至 650 萬 (<span class="text-green-600 font-bold">+170%</span>)。</p>
+                    </div>
+
+                    <!-- Chart 2: Retention Rate -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-center mb-4">專案續約率 (Retention)</h3>
+                        <div class="relative h-64 flex justify-center items-center">
+                            <canvas id="retentionChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-4">深耕客戶關係與服務品質，達成 <span class="text-blue-600 font-bold">90%</span> 舊案續約率。</p>
+                    </div>
+
+                    <!-- Chart 3: Margin Improvement (20% -> 27%) -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold text-center mb-4">行銷專案毛利提升</h3>
+                        <div class="relative h-64">
+                            <canvas id="marginChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-slate-500 mt-4">透過優化供應商議價與執行流程，成功將長約專案毛利由 20% 提升至 27% (成長幅度 <span class="text-purple-600 font-bold">35%</span>)。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900">工作經歷</h2>
+                    <div class="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="space-y-12">
+                    <!-- Job 1: EY -->
+                    <div class="relative pl-8 border-l-2 border-blue-200">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-600 border-4 border-white shadow-sm"></div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900">數位新興科技資深顧問</h3>
+                                    <p class="text-blue-600 font-medium">安永諮詢服務股份有限公司 (Ernst & Young)</p>
+                                </div>
+                                <span class="text-sm text-slate-400 mt-2 sm:mt-0">2023.11 - Present</span>
+                            </div>
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-blue-500 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>團隊領導與人才發展 (Leadership & Training)：</strong>擔任內部講師與新進成員 Mentor，建立標準化作業流程 (SOP) 與知識庫。在組織快速擴編階段，成功帶領與培訓超過 20 位新進同仁（含實習生），有效提升團隊即戰力與凝聚力。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-blue-500 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>資料應用 (Data Application)：</strong>協助客戶建立類似<strong>「門市人員績效儀表板」</strong>與<strong>「商品推薦分析」</strong>的數據應用機制。將複雜的業務數據轉化為可執行的管理指標，讓第一線人員能依據即時數據調整策略，提升營運效率。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-blue-500 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>資料治理 (Data Governance)：</strong>負責規劃客戶組織的資料管理規範與標準，確保數據的準確性與一致性，為後續的數據應用奠定堅實基礎。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-blue-500 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>專案 P&L 管理與流程優化：</strong>完整掌握專案盈虧 (P&L) 管理，從需求發掘、報價爭取到驗收結案。透過建立流程標準，提升團隊作業效率，展現獨立管理業務單位的潛力。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Job 2: Marketing Specialist -->
+                    <div class="relative pl-8 border-l-2 border-blue-200">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm"></div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-100 hover:shadow-md transition">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900">行銷專員</h3>
+                                    <p class="text-blue-600 font-medium">智策慧品牌行銷股份有限公司</p>
+                                </div>
+                                <span class="text-sm text-slate-400 mt-2 sm:mt-0">2022.03 - 2023.04</span>
+                            </div>
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-slate-400 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>大型線下活動統籌與應變：</strong>獨立統籌政府頒獎典禮與千人論壇，全權負責從創意提案、現場動線規劃到突發狀況處理。具備高抗壓性與即時應變能力，確保活動現場零失誤。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-slate-400 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>跨組織溝通與利潤優化：</strong>協調多方供應商與利害關係人，精準控管預算。透過優化議價與執行流程，成功使長約專案毛利提升 35% (20% -> 27%)。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-caret-right text-slate-400 mt-1.5 mr-3 flex-shrink-0"></i>
+                                    <span><strong>數位行銷成效追蹤：</strong>運用 GA 與 PowerBI 追蹤社群與活動成效，透過數據洞察優化行銷素材，精準提升品牌觸及與轉換率。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology/Tools Section (Moved Notion here) -->
+        <section id="methodology" class="py-20 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900">管理工具與方法論</h2>
+                    <p class="mt-4 text-slate-500">在面對大量又高速的工作頻率，一套良好的工作管理工具對我來說非常重要...</p>
+                    <div class="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-lg">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 lg:order-1">
+                            <div class="rounded-xl overflow-hidden shadow-md border border-slate-100 hover:border-blue-500 transition cursor-pointer" onclick="openModal('Notion_screenshot.png')">
+                                <img src="Notion_screenshot.png" alt="Notion Project Management Dashboard" class="w-full h-auto object-cover hover:scale-105 transition duration-500">
+                            </div>
+                            <div class="mt-2 text-center text-xs text-slate-400">專案管理儀表板範例 (敏感資訊已去識別化)</div>
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                <i class="fas fa-tasks text-blue-500 mr-3"></i> 
+                                專案管理與協作中樞 (Notion)
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed mb-6">
+                                身為講求效率與品質的管理者，我擅長運用 Notion 打造客製化的管理系統。這不僅是工具，更是建立團隊標準化 (SOP) 與當責文化的基礎。這項技能可直接應用於店鋪的排班管理、任務追蹤與營運數據監控，確保在快節奏的零售環境中，每項任務都能被精準執行。
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>可視化進度追蹤：</strong>透過狀態標籤與時間軸，即時掌握多工項目的健康度。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>明確任務指派：</strong>定義負責人與相依性，減少溝通成本，確保團隊執行力。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>知識資產累積：</strong>將專案經驗轉化為知識庫，縮短新人上手時間。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio/Projects Section (ATCC Highlight) -->
+        <section id="portfolio" class="py-20 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-blue-400 font-bold tracking-wider uppercase text-sm">Featured Achievements</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">精選成就</h2>
+                    <div class="w-16 h-1 bg-blue-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <!-- Project 1: ATCC (Clickable for details) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Left: Content -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 flex items-center">
+                            <span class="bg-yellow-500 text-slate-900 text-sm font-bold px-3 py-1 rounded-full mr-3">獲獎</span>
+                            第 19 屆 ATCC 全國亞軍：搖滾黃瓜
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed mb-6">
+                            針對「醜蔬果浪費」議題，提出「搖滾黃瓜」品牌企劃。
+                            這不僅是行銷提案，更是一場從產地到餐桌的實戰。<strong>6 個月內 6 次親訪雲林產地，將小農的真實挑戰轉化為商業解決方案。</strong>
+                        </p>
+                        <p class="text-slate-400 text-sm mb-6">
+                            <i class="fas fa-store mr-2"></i>涉及領域：線下零售、顧客洞察、賣場陳列 (VMD)、包裝策略
+                        </p>
+                        
+                        <button onclick="showProjectDetails()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition flex items-center gap-2 group shadow-lg shadow-blue-600/30">
+                            查看專案詳情 <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </div>
+
+                    <!-- Right: Media & Visuals -->
+                    <div class="space-y-6">
+                        <!-- YouTube Embed Placeholder with Custom Image -->
+                        <a href="https://www.youtube.com/watch?v=ZaXXa8fk190" target="_blank" class="block relative aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-700 hover:border-blue-500 transition group cursor-pointer">
+                            <!-- Using provided image as thumbnail -->
+                            <img src="image_aa7444.png" alt="ATCC 成果影片縮圖" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-300 transform group-hover:scale-105">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-20 h-20 bg-red-600/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300 backdrop-blur-sm">
+                                    <i class="fas fa-play text-white text-3xl ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6">
+                                <p class="text-white text-lg font-bold">點擊前往 YouTube 觀看：ATCC 搖滾黃瓜成果紀錄</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900">專業認證</h2>
+                    <div class="w-16 h-1 bg-blue-600 mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Google Ads Search -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification_Google Ads (Search) _2025.png')">
+                        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-blue-500">
+                            <i class="fas fa-search text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Google Ads Search Certified</h3>
+                        <p class="text-sm text-slate-400 mb-4">Google (2025-2026)</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+
+                    <!-- Google Analytics -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification_Google Analytics_2025.png')">
+                        <div class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center mb-4 text-yellow-500">
+                            <i class="fas fa-chart-bar text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Google Analytics (GA4)</h3>
+                        <p class="text-sm text-slate-400 mb-4">Google (2025-2026)</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+
+                    <!-- Google Ads Measurement -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification_Google Ads_2025.png')">
+                        <div class="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mb-4 text-purple-500">
+                            <i class="fas fa-ruler-combined text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">Google Ads Measurement</h3>
+                        <p class="text-sm text-slate-400 mb-4">Google (2025-2026)</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+
+                    <!-- LINE Ads Platform -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification three_ LINE Ads Platsform Expert_2022.png')">
+                        <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4 text-green-500">
+                            <i class="fab fa-line text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">LINE Ads Platform Expert</h3>
+                        <p class="text-sm text-slate-400 mb-4">LINE Biz-Solutions</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+
+                    <!-- LINE Official Account -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification two_ LINE OA Expert_2022.png')">
+                        <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-4 text-green-500">
+                            <i class="fas fa-comments text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">LINE Official Account Expert</h3>
+                        <p class="text-sm text-slate-400 mb-4">LINE Biz-Solutions</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+
+                    <!-- TOEIC -->
+                    <div class="hover-lift cursor-pointer bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex flex-col items-center text-center" onclick="openModal('Certification_TOEIC_2018.jpg')">
+                        <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mb-4 text-orange-500">
+                            <i class="fas fa-language text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">TOEIC 870/990</h3>
+                        <p class="text-sm text-slate-400 mb-4">ETS (Gold Certificate)</p>
+                        <span class="text-xs text-blue-500 font-medium">查看證書 <i class="fas fa-external-link-alt ml-1"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-slate-950 text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-blue-400 font-bold tracking-wider uppercase text-sm">Contact Me</span>
+                <h2 class="text-3xl font-bold mb-12 mt-2">與我聯繫</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <a href="mailto:peterwu89716@gmail.com" class="group p-6 rounded-xl bg-slate-900 hover:bg-slate-800 transition border border-slate-800 hover:border-blue-900">
+                        <i class="fas fa-envelope text-3xl mb-4 text-blue-500 group-hover:scale-110 transition"></i>
+                        <h3 class="text-lg font-medium mb-1">Email</h3>
+                        <p class="text-slate-400 text-sm">peterwu89716@gmail.com</p>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/peter-wu-394091250" target="_blank" class="group p-6 rounded-xl bg-slate-900 hover:bg-slate-800 transition border border-slate-800 hover:border-blue-900">
+                        <i class="fab fa-linkedin text-3xl mb-4 text-blue-400 group-hover:scale-110 transition"></i>
+                        <h3 class="text-lg font-medium mb-1">LinkedIn</h3>
+                        <p class="text-slate-400 text-sm">Peter Wu</p>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1k8q9vgprXpEzL91ctO4kEBX6N8IhXhp9?usp=sharing" target="_blank" class="group p-6 rounded-xl bg-slate-900 hover:bg-slate-800 transition border border-slate-800 hover:border-blue-900">
+                        <i class="fab fa-google-drive text-3xl mb-4 text-green-500 group-hover:scale-110 transition"></i>
+                        <h3 class="text-lg font-medium mb-1">完整作品集</h3>
+                        <p class="text-slate-400 text-sm">Google Drive</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-slate-600 py-8 text-center text-sm">
+            <p>&copy; 2025 Peter Wu. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Project Detail View (Hidden by default) -->
+    <div id="project-detail-view">
+        <span class="close-modal text-white/90 drop-shadow-md hover:text-white" onclick="closeProjectDetails()">&times;</span>
+        <div class="detail-hero">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-white drop-shadow-lg">第 19 屆 ATCC 全國亞軍：搖滾黃瓜</h1>
+                <p class="text-xl text-white/90 drop-shadow-md">從產地到餐桌的永續革命</p>
+            </div>
+        </div>
+        
+        <div class="max-w-5xl mx-auto px-4 py-12">
+            <!-- Overview -->
+            <div class="mb-16 text-center">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 inline-block border-b-4 border-blue-500 pb-2">專案總覽</h2>
+                <p class="text-lg text-slate-600 leading-relaxed mb-8 max-w-3xl mx-auto">
+                    針對「醜蔬果浪費」議題，提出「搖滾黃瓜」品牌企劃。這不僅是一個行銷提案，更是一場從產地到餐桌的實戰。我們團隊<strong>6 個月內 6 次親訪雲林產地</strong>，將小農的真實挑戰轉化為具商業價值的解決方案。
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">600+</div>
+                        <div class="text-sm font-bold text-slate-600">參賽隊伍</div>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl border border-green-100">
+                        <div class="text-4xl font-bold text-green-600 mb-2">Top 2</div>
+                        <div class="text-sm font-bold text-slate-600">全國亞軍</div>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-xl border border-yellow-100">
+                        <div class="text-4xl font-bold text-yellow-600 mb-2">54%</div>
+                        <div class="text-sm font-bold text-slate-600">單日市佔率</div>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-100">
+                        <div class="text-4xl font-bold text-purple-600 mb-2">-25.4</div>
+                        <div class="text-sm font-bold text-slate-600">公噸/年 塑膠減量(預估)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pain Point Deep Dive (NEW) -->
+            <div class="mb-16">
+                <div class="bg-red-50 p-8 rounded-2xl border border-red-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4 flex items-center">
+                        <i class="fas fa-exclamation-circle mr-3"></i> 
+                        關鍵痛點：美學標準造成的產業鏈浪費
+                    </h3>
+                    <p class="text-slate-700 leading-relaxed mb-4">
+                        在傳統市場機制下，為了追求「直」的審美標準，造成上游農田極大的浪費與農民損失（地力資源浪費）。
+                    </p>
+                    <p class="text-slate-700 leading-relaxed">
+                        我們透過<strong>田野調查</strong>訪談雲林小農與批發商，證實了關鍵結論：<strong>「彎瓜與直瓜在品質與營養上並無差異，唯一的差別是外觀」</strong>。這項發現獲得了家樂福的證實與同意，成為後續推動試賣與價值遊說的堅實基礎。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Strategy & Action -->
+            <div class="space-y-16 mb-16">
+                <!-- Action 1: Consumer Insight (NEW) -->
+                <div class="grid grid-cols-1 gap-12">
+                    <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                            <i class="fas fa-users text-blue-500 mr-3"></i> 
+                            真實顧客訪談與賣場價值傳遞 (Voice of Customer)
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            我們不只做企劃，更深入家樂福賣場進行第一線的顧客訪談。我們發現消費者不買彎曲小黃瓜的真實原因並非「難吃」，而是<strong>「缺乏信任」</strong>與<strong>「不知道如何挑選」</strong>。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-lg mb-2 text-slate-800">痛點洞察</h4>
+                                <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                                    <li>大眾誤以為彎曲是營養不良或次級品。</li>
+                                    <li>習慣購買包裝好的直瓜，認為比較「乾淨」，對裸賣存有衛生疑慮。</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2 text-slate-800">展架與文宣的價值溝通</h4>
+                                <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                                    <li><strong>善待小農：</strong>透過展架文宣，強調購買彎瓜就是支持友善耕作，讓小農的心血不被浪費。</li>
+                                    <li><strong>拒絕浪費：</strong>溝通「醜蔬果一樣美味」，將購買行為轉化為一種愛惜食物的生活態度。</li>
+                                    <li><strong>多元價值：</strong>以「搖滾」精神包裝，傳遞「長得不一樣也很酷」的理念，賦予產品獨特個性。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action 2: Packaging & Logistics (Updated Logic) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="bg-slate-100 rounded-lg h-64 flex items-center justify-center p-4">
+                            <canvas id="plasticChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center">
+                            <i class="fas fa-box-open text-orange-500 mr-3"></i> 
+                            包裝策略與價值再造
+                        </h3>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            <strong>物流痛點：</strong>彎曲的小黃瓜無法放入傳統直式塑膠盒，若強行包裝會造成損傷，導致過去只能被淘汰。
+                        </p>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            <strong>創新解法：紙箱裝箱 + 裸賣陳列</strong>
+                        </p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                            <li><strong>建立「常溫 = 新鮮」認知：</strong>教育消費者「會冰冰箱是因為放久了」，而「裸賣」代表當天現採直送的新鮮保證。</li>
+                            <li><strong>徹底減塑：</strong>捨棄塑膠盒改用紙箱，不仅解決包裝限制，更直接呼應環保趨勢，提升品牌好感度。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Action 3: VMD (Visual Merchandising) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center">
+                            <i class="fas fa-layer-group text-purple-500 mr-3"></i> 
+                            店鋪貨架設計 (VMD)
+                        </h3>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            針對家樂福賣場環境，我們進行了完整的<strong>貨架陳列設計 (Visual Merchandising)</strong>，將理念轉化為視覺衝擊。
+                        </p>
+                        <ul class="list-disc pl-5 text-slate-600 space-y-2">
+                            <li><strong>特殊展架設計：</strong>跳脫傳統蔬菜區的綠色調，設計吸睛的「搖滾黃瓜」專屬展架與文宣，創造賣場內的視覺焦點。</li>
+                            <li><strong>動線與互動：</strong>結合試吃攤位與互動區，將人流轉化為購買流，成功在單日創下 <strong>54.7%</strong> 的該品類市佔率。</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="image_aa7444.png" alt="VMD and Market Research" class="rounded-xl shadow-lg border border-slate-200 w-full h-auto object-cover">
+                        <p class="text-center text-xs text-slate-500 mt-2">實際進駐家樂福內湖店之陳列與消費者互動紀錄</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="mb-12">
+                 <h3 class="text-2xl font-bold text-slate-900 mb-6 text-center">專案成果影片</h3>
+                 
+                 <!-- Video Thumbnail with Play Button Overlay -->
+                 <a href="https://www.youtube.com/watch?v=ZaXXa8fk190" target="_blank" class="block relative aspect-w-16 aspect-h-9 rounded-xl overflow-hidden shadow-2xl border-4 border-slate-700 hover:border-blue-500 transition group cursor-pointer">
+                    <!-- Using provided image as thumbnail -->
+                    <img src="image_aa7444.png" alt="ATCC 成果影片縮圖" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-300 transform group-hover:scale-105">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 bg-red-600/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300 backdrop-blur-sm">
+                            <i class="fas fa-play text-white text-3xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6">
+                        <p class="text-white text-lg font-bold">點擊前往 YouTube 觀看：ATCC 搖滾黃瓜成果紀錄</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="text-center">
+                <button onclick="closeProjectDetails()" class="px-10 py-4 bg-slate-900 text-white font-bold rounded-full hover:bg-slate-800 transition shadow-lg">
+                    返回首頁
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Lightbox Logic
+        function openModal(imageSrc) {
+            var modal = document.getElementById("imageModal");
+            var modalImg = document.getElementById("img01");
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+            modalImg.onerror = function() {
+                this.src = 'https://via.placeholder.com/800x600?text=Image+Not+Found';
+            };
+        }
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+
+        // Project Detail View Logic
+        function showProjectDetails() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('project-detail-view').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        function closeProjectDetails() {
+            document.getElementById('project-detail-view').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            // Restore scroll position if needed, or scroll to portfolio section
+            document.getElementById('portfolio').scrollIntoView();
+        }
+
+        // Video Player Logic
+        function playVideo(container) {
+            container.innerHTML = '<iframe src="https://www.youtube.com/embed/ZaXXa8fk190?autoplay=1" title="ATCC 成果影片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full absolute inset-0"></iframe>';
+        }
+
+        // Charts Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart 1: Revenue (Average Growth)
+            new Chart(document.getElementById('revenueChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['原有平均營收', '優化後平均營收'],
+                    datasets: [{
+                        label: '平均年營收 (百萬 NTD)',
+                        data: [2.4, 6.5],
+                        backgroundColor: ['#cbd5e1', '#10b981'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Chart 2: Retention (Doughnut)
+            new Chart(document.getElementById('retentionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['續約', '流失'],
+                    datasets: [{
+                        data: [90, 10],
+                        backgroundColor: ['#2563eb', '#f1f5f9'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Chart 3: Margin (Line) - Updated to 20% -> 27%
+            new Chart(document.getElementById('marginChart'), {
+                type: 'line',
+                data: {
+                    labels: ['優化前', '優化後'],
+                    datasets: [{
+                        label: '專案毛利 (%)',
+                        data: [20, 27],
+                        borderColor: '#9333ea',
+                        backgroundColor: 'rgba(147, 51, 234, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#9333ea'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { 
+                            beginAtZero: false,
+                            min: 15,
+                            max: 30
+                        } 
+                    }
+                }
+            });
+
+            // Chart 4: ATCC Plastic Saving (New)
+            new Chart(document.getElementById('plasticChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['傳統包裝', '搖滾黃瓜裸賣'],
+                    datasets: [{
+                        label: '塑膠使用量 (公噸/年)',
+                        data: [25.4, 0],
+                        backgroundColor: ['#94a3b8', '#10b981'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        title: { display: true, text: '預估每年節省 170 萬個塑膠盒' }
+                    },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
